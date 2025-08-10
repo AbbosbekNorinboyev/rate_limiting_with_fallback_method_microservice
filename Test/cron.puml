@@ -1,0 +1,8 @@
+@startuml
+class uz.brb.test.test.cron.CronConfig {
+- RestTemplate restTemplate
++ void search()
+}
+
+
+@enduml

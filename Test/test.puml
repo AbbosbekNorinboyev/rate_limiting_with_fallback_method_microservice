@@ -1,0 +1,6 @@
+@startuml
+class uz.brb.test.test.controller.TestController {
++ String get()
+}
+
+@enduml

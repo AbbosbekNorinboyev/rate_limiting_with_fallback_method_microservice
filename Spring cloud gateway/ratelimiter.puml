@@ -1,0 +1,17 @@
+@startuml
+class spring_cloud_gateway.uz.brb.config.RateLimiterInterceptor {
+~ Map<String,Bucket> bucketCache
+- List<String> whiteList
+- List<String> blackList
++ Mono<Void> filter(ServerWebExchange,GatewayFilterChain)
+- String getClientIp(ServerWebExchange)
++ int getOrder()
+- Bucket newBucket(String)
+}
+
+
+
+
+org.springframework.cloud.gateway.filter.GlobalFilter <|.. spring_cloud_gateway.uz.brb.config.RateLimiterInterceptor
+org.springframework.core.Ordered <|.. spring_cloud_gateway.uz.brb.config.RateLimiterInterceptor
+@enduml

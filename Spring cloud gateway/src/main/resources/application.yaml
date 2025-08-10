@@ -1,0 +1,59 @@
+server:
+  port: 2210
+
+spring:
+  application:
+    name: uz.brb
+
+  cloud:
+    gateway:
+      routes:
+        - id: test_route
+          uri: http://localhost:2211
+          predicates:
+            - Path=/api/tests
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: userTestServiceCB
+                fallbackUri: forward:/fallback/tests
+
+        - id: demo_route
+          uri: http://localhost:2290
+          predicates:
+            - Path=/api/demo
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: userTestServiceCB
+                fallbackUri: forward:/fallback/demo
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      userTestServiceCB:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowType: COUNT_BASED
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,circuitbreakers
+  endpoint:
+    circuitbreakers:
+      enabled: true
+  health:
+    circuitbreakers:
+      enabled: true

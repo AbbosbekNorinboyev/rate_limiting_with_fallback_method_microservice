@@ -1,0 +1,35 @@
+@startuml
+
+class User {
+  +id: Long
+  +name: String
+  +email: String
+  +getEmail(): String
+}
+
+class Order {
+  +id: Long
+  +userId: Long
+  +total: Double
+  +placeOrder(): void
+}
+
+class Product {
+  +id: Long
+  +orderId: Long
+  +total: Double
+  +placeOrder(): void
+}
+
+class Payment {
+  +id: Long
+  +userId: Long
+  +total: Double
+  +pay(): void
+}
+
+User "1" --> "many" Order
+User "1" --> "many" Product
+User "1" --> "many" Payment
+
+@enduml
